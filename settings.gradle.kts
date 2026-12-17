@@ -1,4 +1,4 @@
-rootProject.name = "morphe-patches-template"
+rootProject.name = "reddit-safesearch-patches"
 
 pluginManagement {
     repositories {
@@ -9,10 +9,4 @@ pluginManagement {
 
 plugins {
     id("software.morphe.patches") version "2.3.1"
-}
-
-configure<app.morphe.patches.gradle.SettingsExtension> {
-    extensions {
-        proguardFiles(rootProject.projectDir.resolve("extensions/proguard-rules.pro").toString())
-    }
 }

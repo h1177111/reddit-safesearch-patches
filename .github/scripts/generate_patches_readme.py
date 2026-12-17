@@ -396,10 +396,10 @@ readme = readme_path.read_text(encoding="utf-8")
 
 # Replace the template links if present.
 readme = readme.replace(
-    "https://morphe.software/add-source?github=xyz-user/xyz-patches",
+    "https://morphe.software/add-source?github=h1177111/reddit-safesearch-patches",
     f"https://morphe.software/add-source?github={repo_full}",
 )
-readme = readme.replace("https://github.com/xyz-user/xyz-patches", f"https://github.com/{repo_full}")
+readme = readme.replace("https://github.com/h1177111/reddit-safesearch-patches", f"https://github.com/{repo_full}")
 
 icons = (
     resolve_icons(

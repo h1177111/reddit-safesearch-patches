@@ -119,6 +119,9 @@ gradle-app.setting
 
 # Potentially copyrighted test APK
 *.apk
+*.apkm
+*.xapk
+*.apks
 
 # Ignore vscode config
 .vscode/
@@ -126,8 +129,6 @@ gradle-app.setting
 # Dependency directories
 node_modules/
 
-# gradle properties, due to Github token
-/gradle.properties
 
 # Ignore IDEA files
 .idea/
