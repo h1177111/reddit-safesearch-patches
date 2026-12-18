@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/h1177111/reddit-safesearch-patches/compare/v1.0.0...v1.1.0) (2026-12-18)
+
+### ✨ New Features
+
+* add web preview server and target Reddit 2026.50.0 ([4445ed8](https://github.com/h1177111/reddit-safesearch-patches/commit/4445ed848ca90967d377d76e87b7a15f73c85e8e))
+
 ## 1.0.0 (2026-12-18)
 
 ### 🐛 Bug Fixes
