@@ -2,8 +2,9 @@ rootProject.name = "reddit-safesearch-patches"
 
 pluginManagement {
     repositories {
-        gradlePluginPortal()
+        mavenCentral()
         google()
+        gradlePluginPortal()
     }
 }
 
