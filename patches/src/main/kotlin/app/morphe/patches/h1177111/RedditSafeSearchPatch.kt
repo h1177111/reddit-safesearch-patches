@@ -44,19 +44,26 @@ val redditSafeSearchPatch = patch(
             """
         )
 
-        // C. Hide the "Show mature content (I'm over 18)" row.
-        val over18ItemRenderMethod = Over18UserSettingsItemConstructorFingerprint.classDef.methods.firstOrNull { method ->
-            method.returnType == "V" &&
-                method.parameterTypes.size == 3 &&
-                method.parameterTypes[2].toString() == "I"
-        } ?: throw PatchException("Over18UserSettingsItem render method was not found")
+        // C. Remove the "Show mature content" item from the settings list.
+        val over18ItemClass = Over18UserSettingsItemConstructorFingerprint.classDef
+        val over18AllowedSessions = over18ItemClass.methods.firstOrNull { method ->
+            !method.name.startsWith("<") &&
+                method.returnType == "Ljava/util/Set;" &&
+                method.parameterTypes.isEmpty()
+        } ?: throw PatchException("Over18UserSettingsItem allowed-sessions method was not found")
 
-        over18ItemRenderMethod.addInstructions(
+        over18AllowedSessions.addInstructions(
             0,
             """
-                return-void
+                new-instance v0, Ljava/util/HashSet;
+                invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+                return-object v0
             """
         )
+
+        over18ItemClass.methods
+            .filter { method -> !method.name.startsWith("<") && method.returnType == "V" }
+            .forEach { method -> method.addInstructions(0, "return-void") }
 
         // D. Neuter the over 18 settings event handler.
         Over18UserSettingsViewModelHandleEventFingerprint.method.addInstructions(
@@ -85,22 +92,26 @@ val redditSafeSearchPatch = patch(
             """
         )
 
-        // G. Hide the "Blur NSFW images" row.
-        val blurNsfwItemRenderMethod = BlurNsfwUserSettingsItemConstructorFingerprint.classDef.methods.firstOrNull { method ->
-            method.returnType == "V" &&
-                method.parameterTypes.size == 3 &&
-                method.parameterTypes[2].toString() == "I" &&
-                method.referencesType { type ->
-                    type == "Lcom/reddit/settings/usersettings/UserSettingsSession;"
-                }
-        } ?: throw PatchException("BlurNsfwUserSettingsItem render method was not found")
+        // G. Remove the "Blur mature media" item from the settings list.
+        val blurNsfwItemClass = BlurNsfwUserSettingsItemConstructorFingerprint.classDef
+        val blurNsfwAllowedSessions = blurNsfwItemClass.methods.firstOrNull { method ->
+            !method.name.startsWith("<") &&
+                method.returnType == "Ljava/util/Set;" &&
+                method.parameterTypes.isEmpty()
+        } ?: throw PatchException("BlurNsfwUserSettingsItem allowed-sessions method was not found")
 
-        blurNsfwItemRenderMethod.addInstructions(
+        blurNsfwAllowedSessions.addInstructions(
             0,
             """
-                return-void
+                new-instance v0, Ljava/util/HashSet;
+                invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+                return-object v0
             """
         )
+
+        blurNsfwItemClass.methods
+            .filter { method -> !method.name.startsWith("<") && method.returnType == "V" }
+            .forEach { method -> method.addInstructions(0, "return-void") }
 
         // H. Lock BlurNsfwUserSettingsItem$BlurNsfwSwitch$1$1$1.$newValue to true.
         BlurNsfwSwitchFingerprint.method.addInstructions(
