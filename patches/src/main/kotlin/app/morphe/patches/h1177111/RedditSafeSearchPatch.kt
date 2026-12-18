@@ -26,10 +26,9 @@ private fun removeNthMatchingCall(
             false
         }
     }
-    if (index == -1) {
-        throw PatchException("$description call was not found")
+    if (index != -1) {
+        method.removeInstruction(index)
     }
-    method.removeInstruction(index)
 }
 
 private fun MethodReference.isSsoButtonItemCall(): Boolean {
