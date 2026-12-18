@@ -35,17 +35,9 @@ private fun removeNthMatchingCall(
 private fun MethodReference.isSsoButtonItemCall(): Boolean {
     val params = parameterTypes.map { it.toString() }
     return returnType == "V" &&
-        params.size == 11 &&
-        params[0] == "I" &&
-        params[2] == "Ljava/lang/String;" &&
-        params[3] == "Lkotlin/jvm/functions/Function0;" &&
-        params[4] == "Le8z;" &&
-        params[5] == "Z" &&
-        params[6] == "Ljava/lang/String;" &&
-        params[7] == "Z" &&
-        params[8] == "Lbkc;" &&
-        params[9] == "I" &&
-        params[10] == "I"
+        params.contains("Lkotlin/jvm/functions/Function0;") &&
+        params.count { it == "Ljava/lang/String;" } >= 2 &&
+        params.count { it == "Z" } >= 2
 }
 
 private fun MethodReference.isRecognizedDeviceAuthMethodRowCall(): Boolean {
@@ -54,8 +46,6 @@ private fun MethodReference.isRecognizedDeviceAuthMethodRowCall(): Boolean {
         params.size == 5 &&
         params[0] == "Lcom/reddit/auth/login/recognizeddevice/LastAuthMethod;" &&
         params[1] == "Lcom/reddit/auth/login/recognizeddevice/LastAuthMethod;" &&
-        params[2] == "Landroidx/compose/runtime/internal/a;" &&
-        params[3] == "Lbkc;" &&
         params[4] == "I"
 }
 

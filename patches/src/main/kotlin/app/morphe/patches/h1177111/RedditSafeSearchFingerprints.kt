@@ -159,15 +159,11 @@ object LoginSsoButtonsFingerprint : Fingerprint(
     returnType = "V",
     strings = listOf("sso_button_group"),
     custom = { method, _ ->
-        method.parameterTypes.map { it.toString() } == listOf(
-            "I",
-            "I",
-            "Lbkc;",
-            "Le8z;",
-            "Lkotlin/jvm/functions/Function0;",
-            "Lkotlin/jvm/functions/Function0;",
-            "Z"
-        )
+        val params = method.parameterTypes.map { it.toString() }
+        params.size == 7 &&
+            params.count { it == "I" } == 2 &&
+            params.count { it == "Lkotlin/jvm/functions/Function0;" } == 2 &&
+            params.count { it == "Z" } == 1
     }
 )
 
