@@ -12,7 +12,7 @@ Click the button below, or add this repo URL to Morphe Manager: https://github.c
 
 ## Patches
 
-- **Reddit SafeSearch Lock**: locks Reddit age gate, NSFW and safe search settings on. It does not change `Link.getOver18()`, so Reddit feed filtering keeps working.
+- **Reddit SafeSearch Lock**: locks Reddit age gate, NSFW and safe search settings on, and removes the Google sign-in option. It does not change `Link.getOver18()`, so Reddit feed filtering keeps working.
 
 <!-- PATCHES_START -->
 

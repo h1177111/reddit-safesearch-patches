@@ -1,15 +1,69 @@
 package app.morphe.patches.h1177111
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.h1177111.shared.Constants.COMPATIBILITY_REDDIT
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+
+private fun removeNthMatchingCall(
+    method: MutableMethod,
+    description: String,
+    occurrence: Int,
+    predicate: (MethodReference) -> Boolean
+) {
+    var count = 0
+    val index = method.implementation!!.instructions.indexOfFirst { instruction ->
+        val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
+        val matches = reference != null && predicate(reference)
+        if (matches) {
+            count++
+            count == occurrence
+        } else {
+            false
+        }
+    }
+    if (index == -1) {
+        throw PatchException("$description call was not found")
+    }
+    method.removeInstruction(index)
+}
+
+private fun MethodReference.isSsoButtonItemCall(): Boolean {
+    val params = parameterTypes.map { it.toString() }
+    return returnType == "V" &&
+        params.size == 11 &&
+        params[0] == "I" &&
+        params[2] == "Ljava/lang/String;" &&
+        params[3] == "Lkotlin/jvm/functions/Function0;" &&
+        params[4] == "Le8z;" &&
+        params[5] == "Z" &&
+        params[6] == "Ljava/lang/String;" &&
+        params[7] == "Z" &&
+        params[8] == "Lbkc;" &&
+        params[9] == "I" &&
+        params[10] == "I"
+}
+
+private fun MethodReference.isRecognizedDeviceAuthMethodRowCall(): Boolean {
+    val params = parameterTypes.map { it.toString() }
+    return returnType == "V" &&
+        params.size == 5 &&
+        params[0] == "Lcom/reddit/auth/login/recognizeddevice/LastAuthMethod;" &&
+        params[1] == "Lcom/reddit/auth/login/recognizeddevice/LastAuthMethod;" &&
+        params[2] == "Landroidx/compose/runtime/internal/a;" &&
+        params[3] == "Lbkc;" &&
+        params[4] == "I"
+}
 
 @Suppress("unused")
 val redditSafeSearchPatch = patch(
     name = "Reddit SafeSearch Lock",
-    description = "Locks Reddit age gate, NSFW and safe search settings on. " +
-        "Does not change Link.getOver18(), so feed filtering keeps working.",
+    description = "Locks Reddit age gate, NSFW and safe search settings on and removes " +
+        "the Google sign-in option. Does not change Link.getOver18(), so feed filtering keeps working.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
@@ -146,5 +200,28 @@ val redditSafeSearchPatch = patch(
                 return v0
             """
         )
+
+        // J. Remove the Google SSO option from the onboarding/auth modal screen.
+        // The phone, Google, and email buttons are the three SSO item calls in method order.
+        removeNthMatchingCall(
+            AuthSsoOptionsFingerprint.method,
+            "Auth onboarding Google button",
+            2
+        ) { reference -> reference.isSsoButtonItemCall() }
+
+        // K. Remove the Google SSO button from the login and signup screens.
+        // The Google button is the first SSO item call; phone is the second.
+        removeNthMatchingCall(
+            LoginSsoButtonsFingerprint.method,
+            "Login/signup Google button",
+            1
+        ) { reference -> reference.isSsoButtonItemCall() }
+
+        // L. Remove the Google row from the recognized-device sign-in sheet.
+        removeNthMatchingCall(
+            RecognizedDeviceAuthFingerprint.method,
+            "Recognized-device Google row",
+            1
+        ) { reference -> reference.isRecognizedDeviceAuthMethodRowCall() }
     }
 }

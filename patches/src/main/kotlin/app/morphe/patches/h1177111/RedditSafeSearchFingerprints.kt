@@ -143,3 +143,44 @@ object AccountPreferencesGetNoProfanityFingerprint : Fingerprint(
     returnType = "Z",
     parameters = emptyList()
 )
+
+/**
+ * J. Onboarding/auth modal SSO options: contains both the options test tag and the email test tag.
+ */
+object AuthSsoOptionsFingerprint : Fingerprint(
+    returnType = "V",
+    strings = listOf("onboarding_sso_options", "continue_with_email")
+)
+
+/**
+ * K. Login/signup SSO button group: contains "sso_button_group" and has the SSO button group signature.
+ */
+object LoginSsoButtonsFingerprint : Fingerprint(
+    returnType = "V",
+    strings = listOf("sso_button_group"),
+    custom = { method, _ ->
+        method.parameterTypes.map { it.toString() } == listOf(
+            "I",
+            "I",
+            "Lbkc;",
+            "Le8z;",
+            "Lkotlin/jvm/functions/Function0;",
+            "Lkotlin/jvm/functions/Function0;",
+            "Z"
+        )
+    }
+)
+
+/**
+ * L. Recognized-device sign-in sheet: contains the auth sheet title test tag
+ * and references LastAuthMethod.
+ */
+object RecognizedDeviceAuthFingerprint : Fingerprint(
+    returnType = "V",
+    strings = listOf("auth_sheet_title"),
+    custom = { method, _ ->
+        method.referencesType { type ->
+            type == "Lcom/reddit/auth/login/recognizeddevice/LastAuthMethod;"
+        }
+    }
+)
