@@ -1,3 +1,9 @@
+## [1.1.1](https://github.com/h1177111/reddit-safesearch-patches/compare/v1.1.0...v1.1.1) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **patch:** handle missing instruction gracefully in bytecode modification ([1706024](https://github.com/h1177111/reddit-safesearch-patches/commit/1706024ab13c4ed17b9ed506efc0af52b2da3193))
+
 ## [1.1.0](https://github.com/h1177111/reddit-safesearch-patches/compare/v1.0.0...v1.1.0) (2026-12-18)
 
 ### ✨ New Features

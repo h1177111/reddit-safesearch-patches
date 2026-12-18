@@ -15,7 +15,7 @@ Click the button below, or add this repo URL to Morphe Manager: https://github.c
 - **Reddit SafeSearch Lock**: locks Reddit age gate, NSFW and safe search settings on, and removes the Google sign-in option. It does not change `Link.getOver18()`, so Reddit feed filtering keeps working.
 
 <!-- PATCHES_START -->
-> **[v1.1.0](https://github.com/h1177111/reddit-safesearch-patches/releases/tag/v1.1.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1 patch** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.1.1](https://github.com/h1177111/reddit-safesearch-patches/releases/tag/v1.1.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1 patch** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
