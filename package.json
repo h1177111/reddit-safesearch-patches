@@ -1,4 +1,9 @@
 {
+  "scripts": {
+    "dev": "node web-preview/server.cjs",
+    "build": "node -e \"console.log('Morphe patches build via ./gradlew :patches:buildAndroid')\"",
+    "lint": "node -c web-preview/server.cjs"
+  },
   "devDependencies": {
     "@MorpheApp/changelog": "git+https://github.com/MorpheApp/changelog.git#bundle",
     "@semantic-release/exec": "^7.1.0",
