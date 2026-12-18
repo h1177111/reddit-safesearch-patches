@@ -92,7 +92,7 @@ val redditSafeSearchPatch = patch(
         requestContextConstructor.addInstructions(
             0,
             """
-                const/4 p1, 0x0
+                const/16 p1, 0x0
                 sget-object p2, Lcom/reddit/domain/SafeSearch;->On:Lcom/reddit/domain/SafeSearch;
                 sget-object p3, Lcom/reddit/domain/SafeSearch;->On:Lcom/reddit/domain/SafeSearch;
             """
@@ -109,8 +109,8 @@ val redditSafeSearchPatch = patch(
         over18AllowedSessions.addInstructions(
             0,
             """
-                new-instance v0, Ljava/util/HashSet;
-                invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+                invoke-static {}, Ljava/util/Collections;->emptySet()Ljava/util/Set;
+                move-result-object v0
                 return-object v0
             """
         )
@@ -131,18 +131,19 @@ val redditSafeSearchPatch = patch(
         Over18SettingsChangeCoordinatorFingerprint.method.addInstructions(
             0,
             """
+                move-object/from16 v1, p0
                 const/4 v0, 0x0
-                iput-boolean v0, p0, Lcom/reddit/agegating/usersettings/Over18SettingsChangeCoordinator${'$'}change${'$'}1;->${'$'}enabled:Z
+                iput-boolean v0, v1, Lcom/reddit/agegating/usersettings/Over18SettingsChangeCoordinator${'$'}change${'$'}1;->${'$'}enabled:Z
             """
         )
 
         // F. Lock RedditPreferenceRepository$setOver18$2$1.$isOver18 to false.
-        // Insert after instruction 0 (move-object/from16 v0, p0).
         RedditPreferenceRepositorySetOver18Fingerprint.method.addInstructions(
-            1,
+            0,
             """
-                const/4 v1, 0x0
-                iput-boolean v1, v0, Lcom/reddit/account/repository/RedditPreferenceRepository${'$'}setOver18${'$'}2${'$'}1;->${'$'}isOver18:Z
+                move-object/from16 v1, p0
+                const/4 v0, 0x0
+                iput-boolean v0, v1, Lcom/reddit/account/repository/RedditPreferenceRepository${'$'}setOver18${'$'}2${'$'}1;->${'$'}isOver18:Z
             """
         )
 
@@ -157,8 +158,8 @@ val redditSafeSearchPatch = patch(
         blurNsfwAllowedSessions.addInstructions(
             0,
             """
-                new-instance v0, Ljava/util/HashSet;
-                invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+                invoke-static {}, Ljava/util/Collections;->emptySet()Ljava/util/Set;
+                move-result-object v0
                 return-object v0
             """
         )
@@ -171,8 +172,9 @@ val redditSafeSearchPatch = patch(
         BlurNsfwSwitchFingerprint.method.addInstructions(
             0,
             """
+                move-object/from16 v1, p0
                 const/4 v0, 0x1
-                iput-boolean v0, p0, Lcom/reddit/account/usersettings/BlurNsfwUserSettingsItem${'$'}BlurNsfwSwitch${'$'}1${'$'}1${'$'}1;->${'$'}newValue:Z
+                iput-boolean v0, v1, Lcom/reddit/account/usersettings/BlurNsfwUserSettingsItem${'$'}BlurNsfwSwitch${'$'}1${'$'}1${'$'}1;->${'$'}newValue:Z
             """
         )
 
